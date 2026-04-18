@@ -20,7 +20,7 @@ public class DepartmentController {
         return new ResponseEntity<>(departmentService.findAllDepartment(), HttpStatus.OK);
     }
     @GetMapping ("api/v1/Department/{id}")
-    public ResponseEntity<?> fillById(@PathVariable Integer id){
+    public ResponseEntity<?> findById(@PathVariable Integer id){
         return new ResponseEntity<>(departmentService.findDepartmentById(id), HttpStatus.OK);
     }
     @GetMapping ("api/v1/Department/findByName/{name}")

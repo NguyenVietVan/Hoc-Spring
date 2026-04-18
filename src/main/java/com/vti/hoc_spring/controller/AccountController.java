@@ -21,6 +21,11 @@ public class AccountController {
         //lấy ra 1 Acc
         return new ResponseEntity<>(accountService.findByAccountUserName(userName), HttpStatus.OK);
     }
+    @GetMapping ("api/v1/account/{id}")
+    public ResponseEntity<?> fillById(@PathVariable Integer id){
+        //lấy ra 1 Acc
+        return new ResponseEntity<>(accountService.findAccountById(id), HttpStatus.OK);
+    }
     @DeleteMapping("api/v1/account/{id}")
     public ResponseEntity<?> deleteById(@PathVariable Integer id){
         //xóa department

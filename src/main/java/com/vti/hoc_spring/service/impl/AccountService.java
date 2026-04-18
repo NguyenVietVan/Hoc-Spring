@@ -30,4 +30,9 @@ public class AccountService implements IAccountService {
         accountRepository.save(account);
 
     }
+
+    @Override
+    public Account findAccountById(Integer id) {
+        return accountRepository.findById(id).get();
+    }
 }

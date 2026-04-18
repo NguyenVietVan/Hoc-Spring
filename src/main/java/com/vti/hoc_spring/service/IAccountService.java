@@ -10,4 +10,5 @@ public interface IAccountService {
     Account findByAccountUserName(String userName);
     void deleteById(Integer id);
     void create(Account account);
+    Account findAccountById(Integer id);
 }

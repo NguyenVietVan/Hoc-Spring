@@ -16,6 +16,7 @@ public class DepartmentService implements IDepartmentService {
     }
     @Override
     public Department findDepartmentById(Integer id) {
+
         return departmentRepository.findById(id).get();
     }
     @Override
