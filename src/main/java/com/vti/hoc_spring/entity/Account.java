@@ -20,8 +20,8 @@ public class Account {
     @ManyToOne
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
-//    @ManyToOne
-//    @JoinColumn(name = "position_id", nullable = false)
-//    private Position position;
+    @ManyToOne
+    @JoinColumn(name = "position_id", nullable = false)
+    private Position position;
 
 }

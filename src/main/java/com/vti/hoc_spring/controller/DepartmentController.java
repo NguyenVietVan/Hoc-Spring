@@ -43,8 +43,4 @@ public class DepartmentController {
         departmentService.create(department);
         return new ResponseEntity<>("tạo thành công",HttpStatus.OK);
     }
-
-
-
-
 }

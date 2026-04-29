@@ -2,6 +2,7 @@ package com.vti.hoc_spring.controller;
 
 import com.vti.hoc_spring.entity.Account;
 import com.vti.hoc_spring.entity.Department;
+import com.vti.hoc_spring.form.AccountCreatingForm;
 import com.vti.hoc_spring.service.IAccountService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -34,9 +35,9 @@ public class AccountController {
     }
     // them
     @PostMapping("api/v1/account")
-    public ResponseEntity<?> create(@RequestBody Account account){
+    public ResponseEntity<?> create(@RequestBody AccountCreatingForm form){
         //xóa department
-        accountService.create(account);
+        accountService.create(form);
         return new ResponseEntity<>("tạo thành công",HttpStatus.OK);
     }
 }
