@@ -5,6 +5,7 @@ import com.vti.hoc_spring.dto.PositionDTO;
 import com.vti.hoc_spring.entity.Department;
 import com.vti.hoc_spring.entity.Position;
 import com.vti.hoc_spring.entity.PositionName;
+import com.vti.hoc_spring.form.PositionCreatingForm;
 import com.vti.hoc_spring.repository.IPositionRepository;
 import com.vti.hoc_spring.service.IPositionService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,10 +42,19 @@ public class PositionService implements IPositionService {
         return new PositionDTO(position);
     }
 
+
+
     @Override
     public PositionDTO findByPositionName(PositionName name) {
         Optional<Position> optional = positionRepository.findByPositionName(name);
         Position position = optional.get();
         return new PositionDTO(position);
+    }
+
+    @Override
+    public void create(PositionCreatingForm form) {
+        Position position = new Position();
+        position.setPositionName(form.getPositionName());
+        positionRepository.save(position);
     }
 }

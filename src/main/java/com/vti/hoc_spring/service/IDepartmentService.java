@@ -2,6 +2,7 @@ package com.vti.hoc_spring.service;
 
 import com.vti.hoc_spring.dto.DepartmentDTO;
 import com.vti.hoc_spring.entity.Department;
+import com.vti.hoc_spring.form.DepartmentCreatingForm;
 
 import java.util.List;
 
@@ -10,7 +11,7 @@ public interface IDepartmentService {
     DepartmentDTO findDepartmentById(Integer id);
     DepartmentDTO findDepartmentByName(String name);
     void deleteById(Integer id);
-    void create(Department department);
+    void create(DepartmentCreatingForm form);
 
 }
 

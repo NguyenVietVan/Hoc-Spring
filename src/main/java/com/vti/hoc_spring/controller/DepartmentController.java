@@ -1,6 +1,7 @@
 package com.vti.hoc_spring.controller;
 
 import com.vti.hoc_spring.entity.Department;
+import com.vti.hoc_spring.form.DepartmentCreatingForm;
 import com.vti.hoc_spring.service.IDepartmentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -38,9 +39,9 @@ public class DepartmentController {
     }
     // them
     @PostMapping("api/v1/Department")
-    public ResponseEntity<?> create(@RequestBody Department department){
+    public ResponseEntity<?> create(@RequestBody DepartmentCreatingForm form){
         //xóa department
-        departmentService.create(department);
+        departmentService.create(form);
         return new ResponseEntity<>("tạo thành công",HttpStatus.OK);
     }
 }

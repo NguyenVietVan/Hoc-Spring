@@ -7,7 +7,6 @@ import lombok.Data;
 @Table(name = "position")
 @Data
 public class Position {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

@@ -2,7 +2,9 @@ package com.vti.hoc_spring.service.impl;
 
 import com.vti.hoc_spring.dto.AccountDTO;
 import com.vti.hoc_spring.dto.DepartmentDTO;
+import com.vti.hoc_spring.entity.Account;
 import com.vti.hoc_spring.entity.Department;
+import com.vti.hoc_spring.form.DepartmentCreatingForm;
 import com.vti.hoc_spring.repository.IDepartmentRepository;
 import com.vti.hoc_spring.service.IDepartmentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,7 +49,9 @@ public class DepartmentService implements IDepartmentService {
         departmentRepository.deleteById(id);
     }
     @Override
-    public void create(Department department) {
+    public void create(DepartmentCreatingForm form) {
+        Department department = new Department();
+        department.setDepartmentName(form.getDepartmentName());
         departmentRepository.save(department);
     }
 }
